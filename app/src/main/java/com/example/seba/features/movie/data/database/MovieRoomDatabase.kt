@@ -10,20 +10,20 @@ import com.example.seba.features.movie.data.database.dao.IMovieDao
 
 
 @Database(entities = [MovieEntity::class], version = 1)
-abstract class AppRoomDatabase : RoomDatabase() {
+abstract class MovieRoomDatabase : RoomDatabase() {
     abstract fun movieDao(): IMovieDao
 
     companion object {
         @Volatile
-        private var Instance: AppRoomDatabase? = null
+        private var Instance: MovieRoomDatabase? = null
 
 
 
 
-        fun getDatabase(context: Context): AppRoomDatabase {
+        fun getDatabase(context: Context): MovieRoomDatabase {
             // if the Instance is not null, return it, otherwise create a new database instance.
             return Instance ?: synchronized(this) {
-                Room.databaseBuilder(context, AppRoomDatabase::class.java, "movies_db")
+                Room.databaseBuilder(context, MovieRoomDatabase::class.java, "movies_db")
                     .build()
                     .also { Instance = it }
             }

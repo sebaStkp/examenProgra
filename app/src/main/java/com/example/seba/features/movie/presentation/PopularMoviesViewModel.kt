@@ -2,6 +2,7 @@ package com.example.seba.features.movie.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.seba.features.movie.data.datasource.MovieLocalDataSource
 import com.example.seba.features.movie.domain.model.MovieModel
 
 import com.example.seba.features.movie.domain.usecase.FetchPopularMoviesUseCase
@@ -13,7 +14,8 @@ import kotlinx.coroutines.launch
 
 
 class PopularMoviesViewModel(
-    private val fetchPopularMovies: FetchPopularMoviesUseCase
+    private val fetchPopularMovies: FetchPopularMoviesUseCase,
+    private val localDataSource: MovieLocalDataSource
 ): ViewModel() {
 
     sealed class UiState {
@@ -31,12 +33,20 @@ class PopularMoviesViewModel(
             val result = fetchPopularMovies.invoke()
             result.fold(
                 onSuccess = {
+                    localDataSource.insertMovies(it) // guardamos en local
                     _state.value = UiState.Success(it)
                 },
                 onFailure = {
                     _state.value = UiState.Error("error")
                 }
             )
+        }
+    }
+
+
+    fun likeMovie(movieId: Int, liked: Boolean) {
+        viewModelScope.launch(Dispatchers.IO) {
+            localDataSource.updateLike(movieId, if (liked) 1 else 0)
         }
     }
 }

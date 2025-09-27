@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,9 +21,19 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.example.seba.features.movie.domain.model.MovieModel
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.outlined.FavoriteBorder
+
+
 
 @Composable
-fun PopularMoviesView( movies: List<MovieModel>) {
+fun PopularMoviesView(
+    movies: List<MovieModel>,
+    onLikeClick: (MovieModel) -> Unit
+) {
+
+    val sortedMovies = movies.sortedByDescending { it.meGusta ?: 0 }
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -29,13 +41,16 @@ fun PopularMoviesView( movies: List<MovieModel>) {
         contentPadding = PaddingValues(16.dp)
     ) {
         items(movies.size) {
-            CardMovie(movie = movies[it])
+            CardMovie(movie = movies[it], onLikeClick = onLikeClick)
         }
     }
 }
 
 @Composable
-fun CardMovie(movie: MovieModel) {
+fun CardMovie(
+    movie: MovieModel,
+    onLikeClick: (MovieModel) -> Unit
+) {
     OutlinedCard(
         modifier = Modifier
             .padding(4.dp)
@@ -58,13 +73,20 @@ fun CardMovie(movie: MovieModel) {
             )
 
             Text(
-                text = movie.title,
+                text = movie.title ?: "",
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .padding(top = 8.dp)
                     .fillMaxWidth(),
                 maxLines = 2
             )
+
+            IconButton(onClick = { onLikeClick(movie) }) {
+                Icon(
+                    imageVector = if (movie.meGusta == 1) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+                    contentDescription = "Like"
+                )
+            }
         }
     }
 }

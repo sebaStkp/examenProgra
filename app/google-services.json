@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "606125247403",
+    "project_id": "sebasprueba-65f2e",
+    "storage_bucket": "sebasprueba-65f2e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:606125247403:android:e8bdce0bb8885141b6e0ee",
+        "android_client_info": {
+          "package_name": "com.example.seba"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJjUnowyEd_gqy_UhwbF_76OLLDosUxfM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

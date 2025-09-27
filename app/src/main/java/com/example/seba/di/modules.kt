@@ -1,7 +1,7 @@
 package com.example.seba.di
 
 import com.example.seba.R
-import com.example.seba.features.dollar.data.database.AppRoomDatabase
+import com.example.seba.core.database.AppDatabase
 import com.example.seba.features.dollar.data.datasource.DollarLocalDataSource
 import com.example.seba.features.dollar.data.repository.DollarRepository
 import com.example.seba.features.dollar.data.datasource.RealTimeRemoteDataSource
@@ -15,6 +15,7 @@ import com.example.seba.features.github.domain.repository.IGithubRepository
 import com.example.seba.features.github.domain.usecase.FindByNickNameUseCase
 import com.example.seba.features.github.presentation.GithubViewModel
 import com.example.seba.features.movie.data.api.MovieService
+import com.example.seba.features.movie.data.datasource.MovieLocalDataSource
 import com.example.seba.features.movie.data.datasource.MovieRemoteDataSource
 import com.example.seba.features.movie.data.repository.MovieRepository
 import com.example.seba.features.movie.domain.repository.IMoviesRepository
@@ -41,6 +42,10 @@ object NetworkConstants {
     const val MOVIE_BASE_URL = "https://api.themoviedb.org/"
 }
 val appModule = module {
+
+    single { AppDatabase.getDatabase(get()) }
+    single { get<AppDatabase>().dollarDao() }
+    single { get<AppDatabase>().movieDao() }
 
     // OkHttpClient
     single {
@@ -96,11 +101,13 @@ val appModule = module {
     single { MovieRemoteDataSource(get(), get(named("apiKey"))) }
     single<IMoviesRepository> { MovieRepository(get()) }
     factory { FetchPopularMoviesUseCase(get()) }
-    viewModel{ PopularMoviesViewModel(get()) }
+
+    single { MovieLocalDataSource(get()) } // recibe IMovieDao
+    viewModel{ PopularMoviesViewModel(get(), get()) }
 
 
-    single { AppRoomDatabase.getDatabase(get()) }
-    single { get<AppRoomDatabase>().dollarDao() }
+
+    // dollar
     single { RealTimeRemoteDataSource() }
     single { DollarLocalDataSource(get()) }
     single<IDollarRepository> { DollarRepository(get(), get()) }

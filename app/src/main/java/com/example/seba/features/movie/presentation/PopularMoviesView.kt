@@ -24,7 +24,7 @@ import com.example.seba.features.movie.domain.model.MovieModel
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.outlined.FavoriteBorder
-
+import androidx.compose.ui.graphics.Color
 
 
 @Composable
@@ -32,16 +32,17 @@ fun PopularMoviesView(
     movies: List<MovieModel>,
     onLikeClick: (MovieModel) -> Unit
 ) {
-
+    // Ordenamos primero los que tienen meGusta == 1
     val sortedMovies = movies.sortedByDescending { it.meGusta ?: 0 }
+
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         contentPadding = PaddingValues(16.dp)
     ) {
-        items(movies.size) {
-            CardMovie(movie = movies[it], onLikeClick = onLikeClick)
+        items(sortedMovies.size) {
+            CardMovie(movie = sortedMovies[it], onLikeClick = onLikeClick)
         }
     }
 }
@@ -81,10 +82,13 @@ fun CardMovie(
                 maxLines = 2
             )
 
-            IconButton(onClick = { onLikeClick(movie) }) {
+            IconButton(
+                onClick = { onLikeClick(movie) }
+            ) {
                 Icon(
                     imageVector = if (movie.meGusta == 1) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
-                    contentDescription = "Like"
+                    contentDescription = "Like",
+                    tint = if (movie.meGusta == 1) Color.Red else Color.Gray
                 )
             }
         }

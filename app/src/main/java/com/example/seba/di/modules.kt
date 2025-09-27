@@ -20,6 +20,7 @@ import com.example.seba.features.movie.data.datasource.MovieRemoteDataSource
 import com.example.seba.features.movie.data.repository.MovieRepository
 import com.example.seba.features.movie.domain.repository.IMoviesRepository
 import com.example.seba.features.movie.domain.usecase.FetchPopularMoviesUseCase
+import com.example.seba.features.movie.domain.usecase.LikeMovieUseCase
 import com.example.seba.features.movie.presentation.PopularMoviesViewModel
 import com.example.seba.features.profile.aplication.ProfileViewModel
 import com.example.seba.features.profile.data.repository.ProfileRepository
@@ -101,9 +102,10 @@ val appModule = module {
     single { MovieRemoteDataSource(get(), get(named("apiKey"))) }
     single<IMoviesRepository> { MovieRepository(get()) }
     factory { FetchPopularMoviesUseCase(get()) }
+    factory { LikeMovieUseCase(get()) }
 
     single { MovieLocalDataSource(get()) } // recibe IMovieDao
-    viewModel{ PopularMoviesViewModel(get(), get()) }
+    viewModel{ PopularMoviesViewModel(get(), get(), get()) }
 
 
 
